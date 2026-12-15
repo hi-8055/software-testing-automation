@@ -1,0 +1,58 @@
+{
+    "testUser": {
+        "firstName": "Login",
+        "lastName": "Tester",
+        "emailPrefix": "login",
+        "emailDomain": "example.com",
+        "password": "Test@12345"
+    },
+    "loginScenarios": [
+        {
+            "testSummary": "Valid Login",
+            "testDescription": "Valid email and valid password",
+            "expectedResult": "success"
+        },
+        {
+            "testSummary": "Invalid Login",
+            "testDescription": "Invalid email and valid password",
+            "email": "invalid@gmail.com",
+            "useValidPassword": true,
+            "expectedResult": "Incorrect username or password"
+        },
+        {
+            "testSummary": "Invalid Login",
+            "testDescription": "Valid email and invalid password",
+            "useValidEmail": true,
+            "password": "wrong123",
+            "expectedResult": "Incorrect username or password"
+        },
+        {
+            "testSummary": "Invalid Login",
+            "testDescription": "Invalid email and invalid password",
+            "email": "invalid@gmail.com",
+            "password": "wrong123",
+            "expectedResult": "Incorrect username or password"
+        },
+        {
+            "testSummary": "Invalid Login",
+            "testDescription": "Empty email and valid password",
+            "email": "",
+            "useValidPassword": true,
+            "expectedResult": "Incorrect username or password"
+        },
+        {
+            "testSummary": "Invalid Login",
+            "testDescription": "Valid email and empty password",
+            "useValidEmail": true,
+            "password": "",
+            "expectedResult": "Incorrect username or password"
+        },
+        {
+            "testSummary": "Invalid Login",
+            "testDescription": "Empty email and empty password",
+            "email": "",
+            "password": "",
+            "expectedResult": "Incorrect username or password"
+        }
+    ]
+}

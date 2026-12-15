@@ -1,10 +1,28 @@
-import { page,  expect } from "@playwright/test";
+const { test } = require('../utils/registerUser.fixture');
+const LoginPage = require('../pages/login.po');
+const { getValidLoginData, getInvalidLoginData } = require('../utils/testData.utils');
 
-test ('TC-001 Valid username' , async({page}) => {
-  await page.goto('https://thinking-tester-contact-list.herokuapp.com/')
+test.describe('Valid Login', () => {
+  for (const data of getValidLoginData()) {
+    test(data.testDescription, async ({ page, registeredUser }) => {
+      const loginPage = new LoginPage(page);
+      await loginPage.navigate();
+      await loginPage.login(registeredUser.email, registeredUser.password);
+      await loginPage.verifySuccessfulLogin();
+    });
+  }
+});
 
-  await page.locator('#email').fill('panta@gmail.com');
-  await page.locator('#password').fill('sadikshya321');
-
-  await page.locator('#submit').click();
-})
+test.describe('Invalid Login', () => {
+  for (const data of getInvalidLoginData()) {
+    test(data.testDescription, async ({ page, registeredUser }) => {
+      const loginPage = new LoginPage(page);
+      await loginPage.navigate();
+      await loginPage.login(
+        data.useValidEmail ? registeredUser.email : data.email,
+        data.useValidPassword ? registeredUser.password : data.password
+      );
+      await loginPage.verifyErrorMessage(data.expectedResult);
+    });
+  }
+});
